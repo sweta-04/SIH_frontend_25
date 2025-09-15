@@ -1,0 +1,39 @@
+//需求者：徐彩云；增加购买cookie用
+$(function(){
+    var url=document.URL;
+    var set_cookie=false;
+    //get source
+    if(/usource\=lc/.test(url)){
+        set_cookie='tracking=aff-linkconnector';
+    }else if(/x\-clickref\=/.test(url)){
+        set_cookie=globleJs.GET('x-clickref');
+    }
+    //judge source or cookie
+    if(set_cookie){
+        var url=url=document.URL.replace(/^http.*?\./,'');
+        url=url.replace(/\/.*/ig,'');
+        cookie.setcookie('aff_buy_tracking505',set_cookie,90*24,'','domain='+url);
+    }else{
+        set_cookie=cookie.getcookie('aff_buy_tracking505');
+    }
+    //
+    if(set_cookie){
+        var aff_buy_tracking=$('.aff_buy_tracking');
+        aff_buy_tracking.each(function(){
+            var link=$(this).attr('href');
+            var fh='';
+            if(/\?/.test(link)){
+                fh='&';
+            }else{
+                fh='?';
+            }
+            if(/type\=pj/.test(link)){
+                fh=',';
+                set_cookie=set_cookie.replace('=',':');
+            }
+            if(!(/tracking|x\-clickref/.test(link))){
+                $(this).attr({'href':link+fh+set_cookie});
+            }
+        })
+    }
+})

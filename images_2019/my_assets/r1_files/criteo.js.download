@@ -1,0 +1,149 @@
+$(function(){
+	//criteo代码添加，全站都要--需求L张荣--20230518
+	var load_criteo=function(){
+		globleJs.load_script('//dynamic.criteo.com/js/ld/ld.js?a=104435');
+		window.criteo_q = window.criteo_q || [];
+		var deviceType = /iPad/.test(navigator.userAgent) ? "t" : /Mobile|iP(hone|od)|Android|BlackBerry|IEMobile|Silk/.test(navigator.userAgent) ? "m" : "d";
+		var data_set={
+			'/':{ event: "viewHome" },
+			'/data-recovery-software/': {
+				event: "viewList",
+				item: [ "30895631","33867949","31465621"],
+				category: "drw",
+				keywords: "##Search Keyword##"
+			},
+			'/datarecoverywizard/free-data-recovery-software.htm': { event: "viewItem", item: "30895631" },
+			'/datarecoverywizardpro/':{ event: "viewItem", item: "30895631" },
+			'/datarecoverywizardpro/drwpro-unlimited.htm':{ event: "viewItem", item: "40551342" },
+			'/mac/mac-data-recovery/':{ event: "viewItem", item: "33867949" },
+			'/mac-data-recovery-software/drw-mac-free.htm':{ event: "viewItem", item: "33867949" },
+			'/mac-data-recovery-software/drw-mac-technician.html':{ event: "viewItem", item: "34094077" },
+			'/data-recovery-software/exchange-recovery.html':{ event: "viewItem", item: "38859140" },
+			'/data-recovery-software/ms-sql-recovery.html':{ event: "viewItem", item: "38859145" },
+			'/emailrecoverywizard/':{ event: "viewItem", item: "180256" },
+			'/partition-recovery/':{ event: "viewItem", item: "38859142" },
+			'/data-recovery-software/': {
+				event: "viewList",
+				item: [ "38636621","39420548","38859154"],
+				category: "ms",
+				keywords: "##Search Keyword##"
+			},
+			'/mobile-tool/free-iphone-data-recovery.html':{ event: "viewItem", item: "38636621" },
+			'/mobile-tool/iphone-data-recovery-pro.html':{ event: "viewItem", item: "38636621" },
+			'/android-data-recovery-software/android-data-recovery.html':{ event: "viewItem", item: "38859154" },
+			'/android-data-recovery-software/free-android-data-recovery.html':{ event: "viewItem", item: "38859154" },
+			'/datarecoverywizardpro/drw-pro-buy.html':{
+				event: "viewList",
+				item: [ "30895631","31465621","31554574"],
+				category: "drw",
+				keywords: "##Search Keyword##"
+			},
+			'/datarecoverywizardpro/drw-pro-technician-buy.html':{
+				event: "viewList",
+				item: ["34094077","34094078","34094076"],
+				category: "drwmac tech",
+				keywords: "##Search Keyword##"
+			},
+			'/mac/mac-data-recovery/mac-drw-pro-buy.html':{
+				event: "viewList",
+				item: ["33867949","34073178","34073179"],
+				category: "drwmac",
+				keywords: "##Search Keyword##"
+			},
+			'/datarecoverywizardpro/drw-pro-technician-buy.html':{
+				event: "viewList",
+				item: ["40551342","40551350","40551353"],
+				category: "drw tech",
+				keywords: "##Search Keyword##"
+			},
+			'/partition-manager/epm-free.html':{ event: "viewItem", item: "37319437" },
+			'/partition-manager/epm-pro.html':{ event: "viewItem", item: "37319437" },
+			'/partition-manager/epm-pro-buy.html':{
+				event: "viewList",
+				item: ["37319437","37319438","32683120"],
+				category: "epm",
+				keywords: "##Search Keyword##"
+			},
+			'/partition-manager/epm-enterprise.html':{ event: "viewItem", item: "35999395" },
+			'/partition-manager/comparison.html':{
+				event: "viewList",
+				item: ["37319437","35999395","35999434"],
+				category: "epm",
+				keywords: "##Search Keyword##"
+			},
+			'/disk-copy/home-edition/':{ event: "viewItem", item: "34074573" },
+			'/disk-copy/home-edition/buy.html':{
+				event: "viewList",
+				item: ["34074573","34074574","34074575"],
+				category: "dc",
+				keywords: "##Search Keyword##"
+			},
+			'/disk-copy/technician-edition/buy.html':{
+				event: "viewList",
+				item: ["227803","34074577","222692"],
+				category: "dc tech",
+				keywords: "##Search Keyword##"
+			},
+			'/utilities/key-finder.html':{ event: "viewItem", item: "37714669" },
+			'/utilities/key-finder-buy.html':{
+				event: "viewList",
+				item: ["37714669","37714670","37714671"],
+				category: "ekf",
+				keywords: "##Search Keyword##"
+			},
+			'/free-pc-transfer-software/':{ event: "viewItem", item: "34073097" },
+			'/pc-transfer-software/pctrans-pro.html':{ event: "viewItem", item: "34073097" },
+			'/pc-transfer-software/pctrans-pro-buy.html':{
+				event: "viewList",
+				item: ["34073097","34073225","34095273"],
+				category: "pct",
+				keywords: "##Search Keyword##"
+			},
+			'/pc-transfer-software/pctrans-server-buy.html':{
+				event: "viewList",
+				item: ["39939295","39939473","39939474"],
+				category: "pct server",
+				keywords: "##Search Keyword##"
+			},
+			'/pc-transfer-software/pctrans-technician.html':{ event: "viewItem", item: "34073959" },
+			'/pc-transfer-software/pctrans-technician-buy.html':{
+				event: "viewList",
+				item: ["34073959","34073960","34073961"],
+				category: "pct tech",
+				keywords: "##Search Keyword##"
+			},
+		};
+		var data_this='';
+		for(let x in data_set){
+			if(globleJs.url_in([x])){
+				data_this=data_set[x];
+				break;
+			}
+		}
+		if(data_this==''){
+			data_this={ event: "viewPage" };
+		}
+		window.criteo_q.push(
+			{ event: "setAccount", account: 104435 },
+			{ event: "setEmail", email: "##Email Address##", hash_method: "##Hash Method##" },
+			{ event: "setSiteType", type: deviceType},
+			{ event: "setZipcode", zipcode: "##Zip Code##" },
+			data_this
+		);
+	}
+	/////////////分割线////////////
+    var body=$('body');
+    var fun=function(){
+          //外部插件，都放这个位置 start
+        if (/^https/.test(document.URL)) {
+          load_criteo();
+        }
+        //解绑事件
+        body.unbind('mousemove touchstart',fun);
+        fun=function(){};
+    }
+    body.bind('mousemove touchstart',fun);
+    setTimeout(function(){
+        fun();
+    },3000)
+});

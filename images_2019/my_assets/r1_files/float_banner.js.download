@@ -1,0 +1,268 @@
+$(function(){
+    if (window.float_banner_not_in) {
+        return false;
+    }
+    if (!ispc) {
+        return false;
+    }
+    if (/update\.easeus\.com/.test(document.URL)) {
+        return false;
+    }
+    if (/my\.easeus\.com/.test(document.URL)) {
+        return false;
+    }
+    var globle_hidden = globleJs.url_in(["/store/","/utilities/","/partner/","/landing/","/ppc/","/ad/","/company/","/campaign/","/popup/","/update/","/thankyou/","/support-center/","/reseller/","/purchase/","/video/","/tutorial/","/survey/","/support/","/spec/","/sales-faq/","/review/","/offline/","/manual/","/mail/","/license-agreement/","/legal/","/giveaways/","/freeware-center/","/author/","/mac/appstore/","/account-center-page/","/brand/","/shopping/"], 'files') || globleJs.url_in(["/buynow.htm","/datarecoverywizardpro/buynow.htm","/datarecoverywizardpro/drw-pro-technician-buy.html","/data-recovery-software/data-recovery-wizard-technician-purchase.html","/data-recovery-wizard-winpe/buynow.htm","/mac/mac-data-recovery/buynow.htm","/mac-data-recovery-software/drw-mac-technician-buy.html","/emailrecoverywizard/buynow.htm","/android-data-recovery-software/buynow.html","/mobile-tool/iphone-data-recovery-buynow.html","/mobile-tool/iphone-data-recovery-mac-buynow.html","/partition-manager/epm-pro-buy.html","/partition-manager/epm-server-buy.html","/partition-manager/epm-unlimited-buy.html","/partition-manager/epm-technician-buy.html","/partition-manager/epm-enterprise-buy.html","/partition-manager/epm-trial-purchase.html","/backup-software/tb-home-buy.html","/backup-software/tb-home-purchase.html","/backup-software/tb-workstation-buy.html","/backup-software/tb-workstation-purchase.html","/backup-software/tb-server-buy.html","/backup-software/tb-server-purchase.html","/backup-software/tb-advanced-server-buy.html","/backup-software/tb-advanced-server-purchase.html","/backup-software/tb-technician-buy.html","/backup-software/tb-enterprise-buy.html","/backup-software/backup-center-purchase.html","/backup-software/todo-backup-mac-purchase.html","/pc-transfer-software/pctrans-pro-buy.html","/pc-transfer-software/pctrans-technician-buy.html","/phone-transfer/mobimover-buy.html","/phone-transfer/mobimover-purchase.html","/phone-transfer/mobimover-tech-purchase.html","/phone-transfer/mobimover-mac-buy.html","/phone-transfer/mobimover-mac-purchase.html","/phone-transfer/mobimover-mac-upgrade.html","/data-recovery-software/exchange-recovery-store.html","/screen-recorder/rec-experts-buy.html","/screen-recorder/rec-experts-store.html","/unlock-iphone/mobi-unlock-buy.html","/unlock-iphone/mobi-unlock-store.html","/partition-recovery/store.html","/data-recovery-software/ms-sql-recovery-store.html","/data-recovery-software/sql-recovery-store.html","/disk-copy/technician-edition/buy.html","/partition-recovery/partition-recovery-buy.html","/multimedia/video-editor-buy.html","/landing/drw-free-upgrade.htm","/data-recovery-software/data-recovery-wizard-technician-upgrade.html","/mac/mac-data-recovery/free-upgrade.htm","/data-recovery-software/mac-data-recovery-wizard-technician-upgrade.html","/android-data-recovery-software/free-android-data-recovery-upgrade.html","/mobile-tool/free-iphone-data-recovery-upgrade.html","/mobile-tool/free-iphone-data-recovery-mac-upgrade.html","/partition-manager/epm-free-update.html","/partition-manager/epm-free-upgrade.html","/partition-manager/epm-upgrade.html","/backup-software/tb-free-upgrade.html","/backup-software/todo-backup-upgrade.html","/store/tb-technician-renewal.html","/backup-software/todo-backup-upgrade-web.html","/free-pc-transfer-software/upgrade.html","/pc-transfer-software/pctrans-technician-renewal.html","/phone-transfer/mobimover-upgrade.html","/disk-copy/home-edition/upgrade.htm","/datarecoverywizardpro/drw-pro-buy.html","/partition-recovery/partition-recovery-buy.html","/data-recovery-software/sql-recovery-buy.html","/data-recovery-software/exchange-recovery-buy.html","/mac/mac-data-recovery/mac-drw-pro-buy.html","/screen-recorder/rec-experts-buy.html","/screen-recorder/rec-experts-mac-buy.html","/disk-copy/home-edition/buy.html","/unlock-iphone/mobi-unlock-buy.html","/location-changer/mobianygo-buy.html","/iphone-ringtone-maker/ringtone-editor-buy.html","/utilities/ostogo-buy.html","/partition-manager/disk-toolkit-purchase.html","/partition-manager/disk-toolkit-purchase.html","/pc-transfer/","/datarecoverywizard/free-data-recovery-software.htm","/partition-manager/epm-free.html","/backup-software/tb-free.html","/partition-manager/disk-toolkit-purchase.html","/pc-transfer-software/pctrans-pro-buy-c.html","/pc-transfer-software/pctrans-server-buy.html","/disk-copy/server-edition/buy.html","/backup-software/tb-home-buy-b.html","/pc-transfer-software/app-move-buy.html","/repair-tools/fixo-buy.html","/disk-copy/ssd-cloning-software.html","/education.html","partition-manager/disk-partition-manager-for-mac-buy.html","/partition-manager/windows-boot-rescuer-buy.html","/datarecoverywizard/free-data-recovery-software.htm","/partition-manager/epm-pro-buy-0110.html","/datarecoverywizardpro/drw-pro-buy-djs.html"]);
+    var temporary_hidden = globleJs.url_in(["/computer-instruction/","/knowledge-center/","/how-to/","/diskmanage/","/partition-manager-software/","/partition-master/","/questions/diskmanage/","/data-recovery-solution/","/data-recovery/","/file-recovery/","/mac-file-recovery/","/recoverdata/","/resource/","/storage-media-recovery/","/questions/recovery/","/disk-copy/clone-resource/","/exchange-recovery/","/video-repair-tips/","/key-finder/","/mac-cleanup/","/android-data-recovery/","/iphone-recovery/","/partition-recovery-software/","/sql-database-recovery/","/backup-recovery/","/backup-utility/","/mac-backup-recovery/","/todo-backup-guide/","/databackup/","/questions/backup/","/datatransfer/","/pc-transfer/","/system-to-go/"], 'files') || globleJs.url_in(["/","/datarecoverywizard/free-data-recovery-software.htm","/partition-manager/epm-free.html","/backup-software/tb-free.html",""]);
+    //横幅代码
+    var float_banner_show_fun = function () { //有cookie
+        let close_id='';
+        var get_date=function(){
+            return new Date().setHours(0, 0, 0, 0)/1000;
+        }
+        var get_cookie_day=function(close_id,cookie_time){
+            if(cookie_time==0){
+                return true;
+            }
+            var can_show=localStorage.getItem(close_id);
+            if(can_show){
+                can_show=Number(can_show)
+            }else{
+                can_show=0
+            }
+            var this_data=get_date();
+            return (can_show==0 || Math.abs(this_data-can_show)>=cookie_time*24*60*60);
+        }
+        var set_fun = function () {
+                if (false || globleJs.url_in(["/backup-software/tb-free-wbd.html"])) {
+        if(!globle_hidden){
+        if(!temporary_hidden){
+            if (!(false || false)) {
+              close_id='easeus_localstorage_data_1';
+              if(get_cookie_day(close_id,1)){
+                      $('#float_box').prepend(`<div style="background:url(https://www.easeus.com/images_2019/2025/buy/3-27/banner-01.png) center no-repeat, linear-gradient(90deg, #679EFF 0%,#679EFF 50%, #66D2FF 51%, #66D2FF 100%);" class="float_banner"><div class="wrap"><span data-event="bottom_close" data-event_label="bottom_wbd2025" data-category="campaign" class="iconfont close_bt" style="color:#fff;">&#xe8ee;</span></div><a target="_blank" data-event="bottom_save" data-event_label="bottom_wbd2025" data-category="campaign"  href="https://www.easeus.com/backup-software/tb-home-buy-wbd.html" >&nbsp;</a></div>`);
+              }
+            }
+        }
+        }
+    }    else if (globleJs.url_in(["/how-to/","/diskmanager/","/file-recovery/","/mac-file-recovery/","/recoverdata/","/questions/recovery/","/exchange-recovery/","/video-repair-tips/","/key-finder/","/mac-cleanup/","/android-data-recovery/","/iphone-recovery/","/partition-recovery-software/","/sql-database-recovery/","/mac-backup-recovery/","/todo-backup-guide/","/databackup/","/questions/backup/","/questions/datatransfer/","/datatransfer/","/system-to-go/"], 'files') || false) {
+        
+        
+            if (!(false || false)) {
+              close_id='easeus_localstorage_data_2';
+              if(get_cookie_day(close_id,1)){
+                      $('#float_box').prepend(`<div style="background:url(/images_2019/2025/campaign/9-3/float_banner.png) center no-repeat, linear-gradient(90deg, #ff8e1c 0%,#fdce5f 50%);" class="float_banner"><div class="wrap"><span    class="iconfont close_bt" style="color:#fff;">&#xe8ee;</span></div><a  data-event="join" data-event_label="bottombanner_tier_s_fall2025_easeus_article" data-category="campaign_tier_s"  href="https://www.easeus.com/campaign/2025-fallsavings.html" >&nbsp;</a></div>`);
+              }
+            }
+        
+        
+    }    else if (false || globleJs.url_in(["/free-pc-transfer-software/index.html","/free-pc-transfer-software/index-0819.html","/pc-transfer-software/pctrans-pro.html","/pc-transfer-software/pctrans-pro-2.html","/disk-copy/home-edition/","/disk-copy/home-edition/index-0819.html"])) {
+        if(!globle_hidden){
+        if(!temporary_hidden){
+            if (!(false || false)) {
+              close_id='easeus_localstorage_data_3';
+              if(get_cookie_day(close_id,0)){
+                      var win10_end_250903 = window.localStorage.getItem('float_win10_end_250903');
+if (win10_end_250903 !== (new Date().getFullYear() + '-' + new Date().getDate())) {
+    $('#float_box').prepend(`<div style="background:url('https://www.easeus.com/images_2019/2025/campaign/9-2/win10end_banner.png') center no-repeat;" class="float_banner"><div class="wrap"><span class="iconfont close_bt" data-event_label="product_bottom_win10"  data-event="close"  data-category="campaign_win10" style="color:#fff;"></span></div> <a href="https://www.easeus.com/campaign/windows-10-end-of-support.html" target="_blank" data-event_label="product_bottom_win10"  data-event="join_in"  data-category="campaign_win10"> </a></div>`);
+    $('.float_banner .close_bt, .float_banner a').click(function () {
+        $('.win10_end_250903').fadeOut(500);
+        localStorage.setItem('float_win10_end_250903', new Date().getFullYear() + '-' + new Date().getDate())
+    })
+}
+              }
+            }
+        }
+        }
+    }
+        };
+        set_fun();
+        $(document).on('click', '.float_banner .close_bt', function () {
+            localStorage.setItem(close_id,get_date());
+            $(this).parents(".float_banner").slideUp(400, function () {
+                $(this).remove();
+            });
+        });
+    }
+    float_banner_show_fun();
+    //弹窗代码
+        if (false || globleJs.url_in(["/index-wbd.html","/backup-software/tb-home-wbd.html"])) {
+        
+        
+            (function(){
+                if (false || false) {
+                  return false
+                }
+                var doms=$('.this_pop_2020_8_6_bg, .this_pop_2020_8_6, .pop_ups_240108, .layer_box_240108, .pop_20210519, .pop_bg_20210519, .down_re_417_bg, .down_re_417, .download_pop_20231026, .download_pop_20231026 .bg, .fixed_banner_bg, .fixed_banner, .pop_231215, .pop_bg_231215,.popup_content_241016,.popup_mask_241016')
+		if(doms.length>0){
+			doms.css({'opacity':'0','z-index':'-2','width':'0','height':'0'});
+		}
+        var side_back_day_250328 = window.localStorage.getItem('side_back_day_250328');
+        var back_day_250328 = window.localStorage.getItem('back_day_250328');
+        var $float_box = $('#float_box');
+        if($float_box.length > 0) {
+            $float_box.append(
+                ` <style>
+                    .side_box_250328{position: absolute;right: -300px;z-index: 900;top:-440px;transition:right 500ms;}
+                    .side_box_250328 .side_close{width: 20px;height: 20px;position: absolute;top: 50px;right: -4px;cursor: pointer;background: url("/images_2019/2025/campaign/new-year/popup/close.png") no-repeat center;background-size: 100% 100%;border-radius: 50%;border: 1px solid #ddd;}
+                    .side_box_250328 a{display: block;text-decoration: none;width: 216px;height: 253px;background: url("/images_2019/2025/buy/3-27/new/pic-03.png") no-repeat center;background-size: 100% 100%;}
+                    @media(max-width:1000px){
+                        .side_box_250328{display: none;}
+                    }
+                </style>
+                <div class="side_box_250328">
+                    <span class="side_close" data-event_label="side_wbd2025" data-event="window_close"  data-category="campaign"></span>
+                    <a href="/backup-software/tb-home-buy-wbd.html" target="_blank" data-event_label="side_wbd2025" data-event="window_save" data-category="campaign"></a> 
+                </div>
+            `)
+            $('.side_box_250328 .side_close').on('click',function(){
+                $('.side_box_250328').css('right','-300px');
+                localStorage.setItem('back_day_250328',new Date().getFullYear() + '-' + new Date().getDate())
+            })
+        }
+        if (back_day_250328 !== (new Date().getFullYear() + '-' + new Date().getDate())) {
+            // 加载右侧效果
+            if(side_back_day_250328 == ('side-' + new Date().getFullYear() + '-' + new Date().getDate())){
+                $('.side_box_250328').css("right","6px");
+            }else{
+              $('body').append(`<style>
+                    .back_day_250328{position: fixed; top: 0; left: 0; width: 100%; height: 100%;  background-color: rgba(0,0,0,.5); z-index: 999;text-align: center;display: none;}
+                    .back_day_250328 .wrap{width: 569px;height: 358px;position: absolute;top: 50%;left: 50%;margin: -179px 0 0 -284px;box-sizing:border-box;padding-left:10px}
+                    .back_day_250328 .box{width: 569px;height: 358px;background: url('/images_2019/2025/buy/3-27/new/pic-01.png') no-repeat center top;position: relative;    display: flex;align-items: flex-end;}
+                    .back_day_250328 .box .btn{display: flex;justify-content: center;align-items: center;width:312px;height:74px;background: url('/images_2019/2025/buy/3-27/new/pic-02.png') no-repeat;color:#fff;font-size:36px;font-weight:bold;text-decoration: none;position: relative;line-height: 45px;margin-left: 116px;}
+                    .back_day_250328 .box .text1,.back_day_250328 .box .text2{display: flex;overflow: hidden;position: absolute;}
+                    .back_day_250328 .box .t_gap{margin-right: 6px;}
+                    .back_day_250328 .box .btn:hover .text1 span{transform: translateY(1.5em);}
+                    .back_day_250328 .box .text1 span:nth-child(1){transition: 0.25s;}
+                    .back_day_250328 .box .text1 span:nth-child(2){transition: 0.3s;}
+                    .back_day_250328 .box .text1 span:nth-child(3){transition: 0.35s;}
+                    .back_day_250328 .box .text1 span:nth-child(4){transition: 0.4s;}
+                    .back_day_250328 .box .text1 span:nth-child(5){transition: 0.5s;}
+                    .back_day_250328 .box .text1 span:nth-child(6){transition: 0.55s;}
+                    .back_day_250328 .box .text1 span:nth-child(7){transition: 0.6s;}
+                    .back_day_250328 .box .text1 span:nth-child(8){transition: 0.65s;}
+                    .back_day_250328 .box .text2 span{transform: translateY(-1.5em);}
+                    .back_day_250328 .box .btn:hover .text2 span{transform: translateY(0);}
+                    .back_day_250328 .box .text2 span:nth-child(1){transition: 0.25s;}
+                    .back_day_250328 .box .text2 span:nth-child(2){transition: 0.3s;}
+                    .back_day_250328 .box .text2 span:nth-child(3){transition: 0.35s;}
+                    .back_day_250328 .box .text2 span:nth-child(4){transition: 0.4s;}
+                    .back_day_250328 .box .text2 span:nth-child(5){transition: 0.5s;} 
+                    .back_day_250328 .box .text2 span:nth-child(6){transition: 0.55s;}
+                    .back_day_250328 .box .text2 span:nth-child(7){transition: 0.6s;}
+                    .back_day_250328 .box .text2 span:nth-child(8){transition: 0.65s;}
+                    .back_day_250328 .close_btn{width: 40px;height: 40px;position: absolute;top: -14px;right: 10px;cursor: pointer;color:#fff;font-size: 20px;display: flex; align-items: center; justify-content: center;z-index: 2;}
+                    @media(max-width:1000px){
+                        .back_day_250328{display: none;}
+                    }
+                </style>
+                <div class="back_day_250328">
+                    <div class="wrap">
+                        <div class="close_btn iconfont" data-category="campaign" data-event_label="popout_wbd2025" data-event="popup_close"></div>
+                        <div class="box">
+                          <a href="/backup-software/tb-home-buy-wbd.html" target="_blank" class="btn" data-category="campaign" data-event_label="popout_wbd2025" data-event="popup_save">
+                            <div class="text1">
+                                <span>G</span><span>e</span><span class="t_gap">t</span><span>i</span><span class="t_gap">t</span><span>N</span><span>o</span><span>w</span>
+                            </div>
+                            <div class="text2">
+                                <span>G</span><span>e</span><span class="t_gap">t</span><span>i</span><span class="t_gap">t</span><span>N</span><span>o</span><span>w</span>
+                            </div>
+                          </a>
+                        </div>
+                    </div>
+                </div>`);
+                setTimeout(function(){
+                    $('.back_day_250328').fadeIn(500);
+                },500)
+                $('.back_day_250328 .close_btn, .back_day_250328 a').click(function () {
+                    $('.back_day_250328').fadeOut(500);
+                    localStorage.setItem('side_back_day_250328','side-' + new Date().getFullYear() + '-' + new Date().getDate())
+                    $('.side_box_250328').css('right', '6px');
+                })
+            }
+            }
+            })();
+        
+        
+    }    else if (globleJs.url_in(["/disk-copy/clone-resource/"], 'files') || globleJs.url_in(["/disk-copy/ssd-cloning-software.html","/disk-copy/home-edition/","/disk-copy/home-edition/index-0819.html"])) {
+        
+        
+            (function(){
+                if (false || false) {
+                  return false
+                }
+                if(!ispc){
+  return false;
+}
+var dc_home_index_0819 = cookie.getcookie('dc_home_index_0819' + document.URL);
+if (dc_home_index_0819) {
+  return false;
+}
+$('body').prepend(`
+  <style>
+    .survery_box_250905{background-color: rgba(0, 0, 0, 0.4);backdrop-filter: blur(6px);position: fixed;width: 100%;height: 100%;z-index: 9999;top: 0;left: 0;display: flex;justify-content: center;align-items: center;}
+    .survery_box_250905 .content{width: 575px;height: 470px;background: url('/images_2019/2025/9-5/surbery.png') no-repeat;position: relative;box-sizing: border-box;padding: 339px 20px 0;background-size: cover;text-align: center;}
+    .survery_box_250905 .content .close{width: 30px;height: 30px;background-color: rgba(0, 0, 0, 0.8);display: flex;align-items: center;justify-content: center;font-size: 18px;border-radius: 50%;color: #fff;position: absolute;right: 0;top: 0;cursor: pointer;}
+    .survery_box_250905 .content .link{display: inline-block;width: 320px;height: 60px;margin-left: 52px;}
+    .survery_box_250905 .content .link:hover{text-decoration: none;}
+  </style>
+  <div class="survery_box_250905">
+    <div class="content x2">
+      <i class="close iconfont"></i>
+      <a href="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdt6xNp3a9wHJ60YR3KI4PBGfDbwXdLJ4CYsPIJ69JxDqcbXw/viewform?usp=dialog&pli=1" target="_blank" class="link"> </a>
+    </div>
+  </div>
+`);
+$('.survery_box_250905 .content .close, .survery_box_250905 .content .link').click(function() {
+  $('.survery_box_250905').hide(200);
+  cookie.setcookie('dc_home_index_0819' + document.URL, true);
+  if ($('.pop_up_250814').length > 0 && $('.pop_up_250814').hasClass('hidden')) {
+    $('.pop_up_250814').removeClass('hidden');
+  }
+})
+            })();
+        
+        
+    }
+    //header代码
+        if (globleJs.url_in(["/"], 'files') || false) {
+        
+        
+            (function(){
+                if (false || false) {
+                  return false
+                }
+                if(globleJs.url_in([
+                    '/brand/'//brand文件夹头部不需要入口banner--汪沛东
+                ],'files')){
+                    return false;
+                }
+        $('.header_2023 .wrap').append(`
+                    <style>
+                        .nav_ad_banner{position:absolute;right:-130px;bottom:2px;}
+                        .nav_ad_banner img{display:inline-block;vertical-align:bottom;}
+                        @media(max-width:1750px){
+                            .nav_ad_banner{position:fixed;right:0;bottom:280px;}
+                        }
+                        @media(max-width:1000px){
+                            .nav_ad_banner{display:none;}
+                        }
+                    </style>
+                    <div class="nav_ad_banner">
+                        <a href="https://www.easeus.com/campaign/2022-store-new.html?coupon=luck24" onclick="gtag('event', 'xmas', { 'event_category' : 'campaign','event_label' : 'navi'});"><span id="nav_ad_banner"></span></a>
+                    </div>
+                `)
+                globleJs.load_script("/default/js/lottie/lottie.min.js",function(){
+                    var animation = bodymovin.loadAnimation({
+                        container: document.getElementById('nav_ad_banner'),
+                        renderer: 'svg',
+                        name:'nav_ad_banner',
+                        loop: true,
+                        autoplay: true,
+                        path: '/images_2019/campaign/2023/11-27/animate/12/data.json'
+                    })
+                })
+            })();
+        
+        
+    }
+});
